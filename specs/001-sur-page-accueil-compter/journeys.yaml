@@ -1,0 +1,71 @@
+lang: fr
+journeys:
+  - name: "Ajouter des verres"
+    criteria: [1]
+    steps:
+      - goto: /
+      - click: "Annuler le dernier"
+      - click: "Annuler le dernier"
+      - click: "Annuler le dernier"
+      - see: "Aucun verre pour l’instant"
+      - click: "Ajouter un verre"
+      - see: "1 verre"
+      - click: "Ajouter un verre"
+      - see: "2 verres"
+      - shot: "deux-verres"
+  - name: "Annuler sans descendre sous zéro"
+    criteria: [2]
+    steps:
+      - goto: /
+      - click: "Annuler le dernier"
+      - click: "Annuler le dernier"
+      - click: "Annuler le dernier"
+      - click: "Ajouter un verre"
+      - see: "1 verre"
+      - click: "Annuler le dernier"
+      - see: "Aucun verre pour l’instant"
+      - click: "Annuler le dernier"
+      - see: "Aucun verre pour l’instant"
+      - shot: "zero"
+  - name: "Gardé après rechargement"
+    criteria: [3]
+    steps:
+      - goto: /
+      - click: "Annuler le dernier"
+      - click: "Annuler le dernier"
+      - click: "Annuler le dernier"
+      - click: "Ajouter un verre"
+      - click: "Ajouter un verre"
+      - click: "Ajouter un verre"
+      - see: "3 verres"
+      - goto: /
+      - see: "3 verres"
+      - shot: "apres-rechargement"
+  - name: "Au clavier seul"
+    criteria: [5]
+    steps:
+      - goto: /
+      - press: "Tab"
+      - press: "Tab"
+      - press: "Tab"
+      - press: "Tab"
+      - shot: "focus-ajouter"
+      - press: "Enter"
+      - press: "Space"
+      - see: "verres"
+      - press: "Tab"
+      - shot: "focus-annuler"
+      - press: "Enter"
+      - see: "verre"
+      - shot: "apres-annulation"
+  - name: "En anglais"
+    criteria: [6]
+    steps:
+      - goto: /
+      - click: "EN"
+      - see: "Glasses of water drunk today"
+      - see: "Add a glass"
+      - see: "Undo the last one"
+      - click: "Add a glass"
+      - see: "glass"
+      - shot: "english"

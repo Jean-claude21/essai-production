@@ -1,4 +1,11 @@
 # The project's roadmap, read by Pono and the agent.
 version: 1
 project: "Essai production"
-phases: []
+phases:
+  - id: v1
+    title: "Version d’essai"
+    exit: "Le compteur de verres d’eau s’utilise sur la page d’accueil, en français et en anglais."
+    specs:
+      - id: "001"
+        name: "Sur la page d’accueil, compter les verres d’eau bus aujourd’hui"
+        state: done

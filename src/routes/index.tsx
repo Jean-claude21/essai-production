@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Home } from '@/features/home/Home.tsx';
+import { WaterCount } from '@/features/water/WaterCount.tsx';
 
-export const Route = createFileRoute('/')({ component: Home });
+export const Route = createFileRoute('/')({ component: WaterCount });

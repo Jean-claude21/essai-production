@@ -1,13 +1,16 @@
-/* The site's look: one accent colour, readable text, one column on a phone. */
+/* The site's look: a glass of tap water on a kitchen shelf. Ink, deep water, clear water, frost. */
 :root {
-  --text: #1c1b19;
-  --muted: #6b675f;
-  --line: #e4e1da;
-  --page: #fbfaf8;
-  --accent: #3f3fb8;
+  --text: #10242e; /* ink */
+  --muted: #476170; /* slate */
+  --line: #cadbe2; /* frost */
+  --page: #f3f7f8; /* daylight */
+  --accent: #0a5c7a; /* deep water */
+  --water: #6cbad6; /* clear water */
   --radius: 6px;
+  --display: 'Bricolage Grotesque Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
   color-scheme: light;
   font-family:
+    'Atkinson Hyperlegible',
     system-ui,
     -apple-system,
     'Segoe UI',
@@ -52,6 +55,7 @@ a {
   /* Everything after the logo (account link, languages) sits on the right. */
   margin-right: auto;
   color: var(--text);
+  font-family: var(--display);
   font-weight: 650;
   text-decoration: none;
 }
@@ -208,4 +212,123 @@ a {
 .small {
   align-self: start;
   font-size: 14px;
+}
+
+/* The water count, on the home page. */
+.water h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 5.5vw, 40px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.water-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 28px 0 0;
+}
+.water-number {
+  font-family: var(--display);
+  font-size: clamp(88px, 22vw, 152px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.water-said {
+  font-size: 20px;
+  color: var(--muted);
+}
+.water-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.water-glasses[hidden] {
+  display: none;
+}
+.water-glasses svg {
+  display: block;
+}
+.water-rim {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.water-fill {
+  fill: var(--water);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.water-glasses .new .water-fill {
+  animation: fill 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-glasses .new .water-fill {
+    animation: none;
+  }
+}
+.water-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.water-actions button {
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+.water-actions .add {
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.water-actions .add:hover:not(:disabled) {
+  background: #07465d;
+  border-color: #07465d;
+}
+.water-actions .undo {
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--text);
+}
+.water-actions .undo:hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--text);
+}
+.water-actions button:disabled,
+.water-actions button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.water-actions button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.water-note {
+  max-width: 60ch;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 15px;
 }
