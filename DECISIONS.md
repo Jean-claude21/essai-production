@@ -26,3 +26,13 @@ Décision : Bricolage Grotesque (titres, chiffre) et Atkinson Hyperlegible (text
 le site via @fontsource ; palette « verre d’eau » : encre #10242e, ardoise #476170, givre #cadbe2,
 jour #f3f7f8, eau profonde #0a5c7a, eau claire #6cbad6. Chaque verre bu est dessiné en SVG.
 Pourquoi : un univers tiré du sujet, lisible, sans dépendre du réseau d’un tiers.
+
+## D-004 — Le nombre est aussi gardé en mémoire de la page (2026-12-30, 001)
+
+Contexte : le relecteur a trouvé que, si le navigateur refuse `localStorage` (navigation privée,
+stockage plein ou bloqué), chaque appui relisait 0 : le compteur restait bloqué à 1.
+Décision : `keeper.ts` garde toujours le nombre et son jour en mémoire. Il lit et écrit
+`localStorage` tant que ça marche ; à la première erreur, la mémoire fait foi jusqu’à la fermeture
+de la page.
+Pourquoi : le compteur reste utilisable partout ; seul le rechargement est perdu quand le
+navigateur refuse, ce qu’on ne peut pas éviter sans serveur (D-001).

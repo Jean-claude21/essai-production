@@ -7,3 +7,4 @@
 - [x] Look desktop et téléphone
 - [x] Parcours pour le vérificateur (`journeys.yaml`)
 - [x] Plan, décisions, leçons
+- [x] Si le navigateur refuse de garder les données, le compteur monte et descend quand même jusqu’à la fermeture de la page (`keeper.ts`, testé)

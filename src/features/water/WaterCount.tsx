@@ -1,26 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useT } from '@/platform/i18n.ts';
-import { addGlass, keep, localDay, STORAGE_KEY, todayCount, undoGlass } from './domain.ts';
+import { addGlass, localDay, STORAGE_KEY, undoGlass } from './domain.ts';
+import { createKeeper } from './keeper.ts';
 import { waterTexts } from './texts.ts';
 
 /** How many glasses are drawn; beyond, the number alone says it. */
 const DRAWN = 24;
 
-function read(): number {
-  try {
-    return todayCount(window.localStorage.getItem(STORAGE_KEY), localDay(new Date()));
-  } catch {
-    return 0;
-  }
-}
-
-function write(count: number) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, keep(localDay(new Date()), count));
-  } catch {
-    // Storage refused (private mode, full): the count still works until the page is closed.
-  }
-}
+// One keeper for the page: it remembers the count even when the browser refuses to keep it.
+const keeper = createKeeper(() => window.localStorage, STORAGE_KEY);
+const read = () => keeper.read(localDay(new Date()));
+const write = (count: number) => keeper.write(localDay(new Date()), count);
 
 export function WaterCount() {
   const t = useT(waterTexts);
