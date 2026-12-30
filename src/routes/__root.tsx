@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
+import display from '@fontsource-variable/bricolage-grotesque/index.css?url';
+import body from '@fontsource/atkinson-hyperlegible/latin.css?url';
+import bodyBold from '@fontsource/atkinson-hyperlegible/latin-700.css?url';
 import css from '@/design/site.css?url';
 import { LegalLinks } from '@/features/legal/LegalLinks.tsx';
 import { chooseLang, LangContext, LANGS, useLang, useT, type Lang } from '@/platform/i18n.ts';
@@ -15,7 +18,12 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: site.name },
     ],
-    links: [{ rel: 'stylesheet', href: css }],
+    links: [
+      { rel: 'stylesheet', href: display },
+      { rel: 'stylesheet', href: body },
+      { rel: 'stylesheet', href: bodyBold },
+      { rel: 'stylesheet', href: css },
+    ],
   }),
   component: () => (
     <Document>
